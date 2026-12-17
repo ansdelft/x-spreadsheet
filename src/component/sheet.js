@@ -243,6 +243,12 @@ function overlayerMousescroll(evt) {
   if (/Firefox/i.test(window.navigator.userAgent)) throttle(moveY(evt.detail), 50);
   if (temp === tempX) throttle(moveX(deltaX), 50);
   if (temp === tempY) throttle(moveY(deltaY), 50);
+
+  // The wheel scrolled the sheet, so it must not scroll the page as well.
+  // At the sheet's edge nothing moved, and the page scrolls on.
+  const moved = verticalScrollbar.scroll().top !== top
+    || horizontalScrollbar.scroll().left !== left;
+  if (moved) evt.preventDefault();
 }
 
 function overlayerTouch(direction, distance) {
